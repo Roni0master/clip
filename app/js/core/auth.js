@@ -17,7 +17,7 @@
       languages: ['python'], primaryLang: 'python', goals: [], bio: '', github: '', avatar: null, hue: Math.floor(Math.random() * 360)
     }),
     settings: () => ({
-      theme: 'dark', accent: 'violet', font: 'md', depth: 'balanced', typing: true, enterToSend: true,
+      theme: 'dark', accent: 'arctic', font: 'md', depth: 'balanced', typing: true, enterToSend: true,
       engine: 'builtin', llm: { provider: 'ollama', url: 'http://localhost:11434', model: '', temperature: 0.3 }
     }),
     stats: () => ({ questions: 0, errors: 0, concepts: 0, howto: 0, reviews: 0, activity: {}, langs: {}, learned: [], quizzes: {}, up: 0, down: 0, runs: 0 })
@@ -250,10 +250,10 @@
     if (theme === 'system') theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
     const d = document.documentElement;
     d.setAttribute('data-theme', theme);
-    d.setAttribute('data-accent', s.accent || 'violet');
+    d.setAttribute('data-accent', s.accent || 'arctic');
     d.setAttribute('data-font', s.font || 'md');
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'light' ? '#f5f6fa' : '#0b0e15');
-    try { localStorage.setItem('cm.theme', s.theme); localStorage.setItem('cm.accent', s.accent || 'violet'); localStorage.setItem('cm.font', s.font || 'md'); } catch (e) { /* ignore */ }
+    if (meta) meta.setAttribute('content', theme === 'light' ? '#F8FAFC' : '#081526');
+    try { localStorage.setItem('cm.theme', s.theme); localStorage.setItem('cm.accent', s.accent || 'arctic'); localStorage.setItem('cm.font', s.font || 'md'); } catch (e) { /* ignore */ }
   };
 })();

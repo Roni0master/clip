@@ -128,7 +128,7 @@ int main() {
       <button class="btn btn-sm btn-ghost" data-act="buggy" title="Load buggy code to practise debugging">${CM.icon('bug', 15)}<span>Buggy code</span></button>
       <button class="btn btn-sm btn-ghost" data-act="save" title="Save snippet">${CM.icon('bookmark', 15)}<span>Save</span></button>
       <button class="btn btn-sm" data-act="analyze">${CM.icon('search', 15)}<span>Analyze</span></button>
-      <button class="btn btn-sm btn-grad" data-act="run">${CM.icon('play', 14)}<span>Run</span><kbd style="background:rgba(255,255,255,.18);border-color:transparent;color:#fff">Ctrl ↵</kbd></button>
+      <button class="btn btn-sm btn-grad" data-act="run">${CM.icon('play', 14)}<span>Run</span><kbd>Ctrl ↵</kbd></button>
     </div>
     <div class="editor-host" style="flex:1;min-height:0;display:flex"></div>
     <div class="stdin"><label><span>${CM.icon('keyboard', 13)} Program input (stdin), one value per line</span><span class="faint">used by input() / scanf / Scanner / prompt()</span></label><textarea class="pg-stdin" placeholder="e.g.&#10;3&#10;70&#10;80&#10;90"></textarea></div>

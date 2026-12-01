@@ -1,6 +1,6 @@
 /* CodeMentor service worker: caches the app shell so it opens even when the launcher is not running.
    Strategy: network-first (always fresh when the local server is up), cache fallback when it is not. */
-const CACHE = 'codementor-v1';
+const CACHE = 'codementor-v2';
 const ASSETS = [
   './', 'index.html', 'css/app.css', 'manifest.webmanifest',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',

@@ -99,7 +99,7 @@
     return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 32 32" aria-hidden="true" style="flex:none;display:block">' +
       '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--accent-2)"/></linearGradient></defs>' +
       '<rect width="32" height="32" rx="9" fill="url(#' + id + ')"/>' +
-      '<path d="M12 10.5L6.5 16 12 21.5M20 10.5l5.5 5.5-5.5 5.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' +
-      '<path d="M17.6 8.8l-3.2 14.4" stroke="#fff" stroke-opacity=".75" stroke-width="2.2" stroke-linecap="round"/></svg>';
+      '<path d="M12 10.5L6.5 16 12 21.5M20 10.5l5.5 5.5-5.5 5.5" fill="none" style="stroke:var(--on-grad,#fff)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="M17.6 8.8l-3.2 14.4" style="stroke:var(--on-grad,#fff)" stroke-opacity=".75" stroke-width="2.2" stroke-linecap="round"/></svg>';
   };
 })();

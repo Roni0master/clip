@@ -216,7 +216,9 @@
     current = null;
     history.replaceState(null, '', location.pathname + location.search);
     document.title = 'CodeMentor · Sign in';
-    A.applySettings({ theme: U.store.get('cm.theme', 'dark'), accent: U.store.get('cm.accent', 'violet'), font: U.store.get('cm.font', 'md') });
+    // these keys are stored as plain strings (not JSON), so read them directly
+    const saved = (k, d) => { try { return localStorage.getItem(k) || d; } catch (e) { return d; } };
+    A.applySettings({ theme: saved('cm.theme', 'dark'), accent: saved('cm.accent', 'arctic'), font: saved('cm.font', 'md') });
     CM.authView.render(U.$('#root'));
   };
 
@@ -226,6 +228,13 @@
     u.settings.llm = Object.assign(A.defaults.settings().llm, u.settings.llm || {});
     u.stats = Object.assign(A.defaults.stats(), u.stats || {});
     u.profile = Object.assign(A.defaults.profile(u.displayName), u.profile || {});
+    // One-time move to the navy/arctic palette: users still on the old default (violet) switch over;
+    // anyone who picks violet again later keeps it.
+    if (!u.settings.paletteV2) {
+      if (u.settings.accent === 'violet') u.settings.accent = 'arctic';
+      u.settings.paletteV2 = true;
+      A.save();
+    }
     A.applySettings(u.settings);
     renderShell();
     if (!location.hash || !/^#\//.test(location.hash)) APP.navigate('#/chat', { replace: true }); else route();

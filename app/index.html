@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-accent="violet" data-font="md">
+<html lang="en" data-theme="dark" data-accent="arctic" data-font="md">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CodeMentor</title>
 <meta name="description" content="CodeMentor: an offline coding mentor that decodes errors, explains concepts and reviews code. Runs entirely on your device.">
-<meta name="theme-color" content="#0b0e15">
+<meta name="theme-color" content="#081526">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -15,7 +15,7 @@
   (function () {
     try {
       var t = localStorage.getItem('cm.theme') || 'dark';
-      var a = localStorage.getItem('cm.accent') || 'violet';
+      var a = localStorage.getItem('cm.accent') || 'arctic';
       var f = localStorage.getItem('cm.font') || 'md';
       if (t === 'system') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
       var d = document.documentElement;

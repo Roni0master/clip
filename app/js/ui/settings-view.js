@@ -4,7 +4,7 @@
   const CM = window.CM, U = CM.util, A = CM.auth;
   const esc = U.esc;
   const V = (CM.views = CM.views || {});
-  const ACCENTS = [['violet', '#8b7bff'], ['blue', '#4f8cff'], ['emerald', '#10b981'], ['cyan', '#06b6d4'], ['rose', '#f43f5e'], ['amber', '#f59e0b']];
+  const ACCENTS = [['arctic', '#38BDF8'], ['violet', '#8b7bff'], ['blue', '#4f8cff'], ['emerald', '#10b981'], ['cyan', '#06b6d4'], ['rose', '#f43f5e'], ['amber', '#f59e0b']];
 
   V.settings = {
     async render(container) {
