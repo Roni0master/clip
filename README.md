@@ -2,7 +2,7 @@
 
 **An offline coding mentor for students.** Paste an error or your code, and CLIP explains what went wrong, shows the fix, and teaches the concept behind it, all without an internet connection.
 
-[![tests](https://github.com/Roni0master/codementor/actions/workflows/test.yml/badge.svg)](https://github.com/Roni0master/codementor/actions/workflows/test.yml) ![license: MIT](https://img.shields.io/badge/license-MIT-blue) ![dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen) ![works offline](https://img.shields.io/badge/works-offline-8b7bff)
+[![tests](https://github.com/Roni0master/clip/actions/workflows/test.yml/badge.svg)](https://github.com/Roni0master/clip/actions/workflows/test.yml) ![license: MIT](https://img.shields.io/badge/license-MIT-blue) ![dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen) ![works offline](https://img.shields.io/badge/works-offline-8b7bff)
 
 <img src="app/icons/icon-192.png" width="72" alt="CLIP logo">
 
@@ -64,7 +64,7 @@ Everything stays on the user's computer:
 ## Project structure
 
 ```
-codementor/
+clip/
 ├─ Start CLIP.bat / start.sh         launchers
 ├─ server.js                         static server + local code runner (no dependencies)
 ├─ tests/                            engine tests (npm test)
