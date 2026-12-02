@@ -1,4 +1,4 @@
-/* CodeMentor — password hashing (PBKDF2) and device fingerprinting.
+/* CLIP — password hashing (PBKDF2) and device fingerprinting.
    Everything is computed locally; nothing is ever sent anywhere. */
 (function () {
   'use strict';
@@ -79,6 +79,7 @@
       x.textBaseline = 'top';
       x.font = "15px 'Arial'";
       x.fillStyle = '#f60'; x.fillRect(110, 2, 70, 22);
+      // the canvas text stays 'CodeMentor' on purpose: changing it would change every saved device fingerprint
       x.fillStyle = '#069'; x.fillText('CodeMentor <fp/> ✓ Ω 2.718', 3, 15);
       x.fillStyle = 'rgba(102,204,0,0.7)'; x.fillText('CodeMentor <fp/> ✓ Ω 2.718', 5, 17);
       x.globalCompositeOperation = 'multiply';

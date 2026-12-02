@@ -1,4 +1,4 @@
-/* CodeMentor KB — data structures & algorithms */
+/* CLIP KB — data structures & algorithms */
 (function () {
   'use strict';
   window.CM.kb.add('concepts', [

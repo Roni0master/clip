@@ -1,4 +1,4 @@
-/* CodeMentor — local accounts, sessions bound to a device fingerprint, security log */
+/* CLIP — local accounts, sessions bound to a device fingerprint, security log */
 (function () {
   'use strict';
   const CM = window.CM, U = CM.util, S = CM.security, db = CM.db;

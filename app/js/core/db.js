@@ -1,8 +1,8 @@
-/* CodeMentor — tiny promise wrapper around IndexedDB (all data stays on this device) */
+/* CLIP — tiny promise wrapper around IndexedDB (all data stays on this device) */
 (function () {
   'use strict';
   const CM = (window.CM = window.CM || {});
-  const DB_NAME = 'codementor';
+  const DB_NAME = 'codementor'; // kept from the old name so existing accounts and chats survive the rename to CLIP
   const DB_VERSION = 1;
   let dbPromise = null;
 
@@ -32,7 +32,7 @@
         resolve(db);
       };
       req.onerror = () => reject(req.error);
-      req.onblocked = () => reject(new Error('Database is open in another tab with an older version. Close other CodeMentor tabs and reload.'));
+      req.onblocked = () => reject(new Error('Database is open in another tab with an older version. Close other CLIP tabs and reload.'));
     });
     return dbPromise;
   }

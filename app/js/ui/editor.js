@@ -1,4 +1,4 @@
-/* CodeMentor — lightweight code editor (textarea + highlighted overlay, line numbers, smart indent) */
+/* CLIP — lightweight code editor (textarea + highlighted overlay, line numbers, smart indent) */
 (function () {
   'use strict';
   const CM = window.CM, U = CM.util;

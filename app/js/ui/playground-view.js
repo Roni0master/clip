@@ -1,4 +1,4 @@
-/* CodeMentor — Playground: write, run (offline), analyze and explain code */
+/* CLIP — Playground: write, run (offline), analyze and explain code */
 (function () {
   'use strict';
   const CM = window.CM, U = CM.util, A = CM.auth;
@@ -225,7 +225,7 @@ int main() {
         if (!lastRun) {
           const st = CM.runner.status().find((s) => s.lang === lang);
           return '<div class="empty" style="padding:40px 10px"><div class="empty-ic">' + CM.icon('play', 26) + '</div><h3>Run your code</h3><p>Press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> or click <b>Run</b>. ' +
-            (st && st.ok ? U.langName(lang) + ' runs locally on this computer' + (st.note ? ' (' + esc(st.note) + ')' : '') + '.' : lang === 'javascript' ? 'JavaScript runs in a secure sandbox inside the app.' : U.langName(lang) + ' needs its compiler installed and CodeMentor started with the launcher. You can still <b>Analyze</b> and <b>Explain</b> it.') + '</p></div>';
+            (st && st.ok ? U.langName(lang) + ' runs locally on this computer' + (st.note ? ' (' + esc(st.note) + ')' : '') + '.' : lang === 'javascript' ? 'JavaScript runs in a secure sandbox inside the app.' : U.langName(lang) + ' needs its compiler installed and CLIP started with the launcher. You can still <b>Analyze</b> and <b>Explain</b> it.') + '</p></div>';
         }
         if (lastRun.error) return '<div class="notice"><span>' + CM.icon('alert', 18) + '</span><div>' + esc(lastRun.error) + '</div></div>';
         const r = lastRun;

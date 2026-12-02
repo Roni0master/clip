@@ -1,4 +1,4 @@
-/* CodeMentor — shared utilities: DOM helpers, dates, toasts, modals, menus */
+/* CLIP — shared utilities: DOM helpers, dates, toasts, modals, menus */
 (function () {
   'use strict';
   const CM = (window.CM = window.CM || {});

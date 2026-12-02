@@ -1,4 +1,4 @@
-/* CodeMentor KB — object-oriented programming */
+/* CLIP KB — object-oriented programming */
 (function () {
   'use strict';
   window.CM.kb.add('concepts', [

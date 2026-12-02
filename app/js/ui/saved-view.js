@@ -1,4 +1,4 @@
-/* CodeMentor — saved snippets & answers */
+/* CLIP — saved snippets & answers */
 (function () {
   'use strict';
   const CM = window.CM, U = CM.util, A = CM.auth;

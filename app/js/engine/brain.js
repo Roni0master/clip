@@ -1,4 +1,4 @@
-/* CodeMentor — the offline answer engine ("brain").
+/* CLIP — the offline answer engine ("brain").
    Parses a message into prose / code / error text, classifies intent, routes to a handler,
    and renders a structured markdown answer tuned to the student's level and chosen depth. */
 (function () {

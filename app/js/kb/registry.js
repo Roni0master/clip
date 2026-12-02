@@ -1,4 +1,4 @@
-/* CodeMentor — knowledge-base registry.
+/* CLIP — knowledge-base registry.
    Authoring convention: inside KB prose, «text» is written for inline code (converted to `text`)
    and ~~~lang fences are used for code blocks, so the content can live in JS template literals. */
 (function () {

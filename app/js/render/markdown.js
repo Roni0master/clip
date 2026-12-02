@@ -1,4 +1,4 @@
-/* CodeMentor — safe Markdown renderer with code blocks, callouts, tabs, tables and spoilers.
+/* CLIP — safe Markdown renderer with code blocks, callouts, tabs, tables and spoilers.
    All input is HTML-escaped first, so user/LLM text can never inject markup. */
 (function () {
   'use strict';

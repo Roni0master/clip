@@ -1,6 +1,6 @@
 {
-  "name": "CodeMentor: Offline Coding Mentor",
-  "short_name": "CodeMentor",
+  "name": "CLIP: Offline Coding Mentor",
+  "short_name": "CLIP",
   "description": "Decode errors, understand concepts and review code. Runs fully offline on your device.",
   "start_url": "./#/chat",
   "scope": "./",

@@ -1,4 +1,4 @@
-/* CodeMentor — optional local LLM connector (Ollama or any OpenAI-compatible local server such as LM Studio).
+/* CLIP — optional local LLM connector (Ollama or any OpenAI-compatible local server such as LM Studio).
    Runs against a server on YOUR machine, so it stays offline. The built-in engine is always the fallback. */
 (function () {
   'use strict';
@@ -37,7 +37,7 @@
   L.systemPrompt = function (user, depth, langPref, context) {
     const p = (user && user.profile) || {};
     return [
-      'You are CodeMentor, a friendly, patient coding mentor for students. You run fully offline on the student\'s computer.',
+      'You are CLIP, a friendly, patient coding mentor for students. You run fully offline on the student\'s computer.',
       'Goals: help students fix errors, understand the concept behind the problem, and learn, not just copy code.',
       'Style rules:',
       '- Use Markdown. Put code in fenced blocks tagged with the language (```python, ```java …).',

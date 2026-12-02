@@ -1,6 +1,6 @@
-/* CodeMentor — run code offline.
+/* CLIP — run code offline.
    JavaScript runs in a sandboxed Web Worker (with a hard timeout).
-   Python / Java / C / C++ run through the local CodeMentor launcher (server.js) using compilers installed on this PC. */
+   Python / Java / C / C++ run through the local CLIP launcher (server.js) using compilers installed on this PC. */
 (function () {
   'use strict';
   const CM = window.CM, U = CM.util;
@@ -19,7 +19,7 @@
       clearTimeout(t);
       if (!res.ok) throw new Error('no server');
       const j = await res.json();
-      R.server = j && j.app === 'codementor' ? j : null;
+      R.server = j && (j.app === 'clip' || j.app === 'codementor') ? j : null;
     } catch (e) { R.server = null; }
     return R.server;
   };
@@ -85,7 +85,7 @@
         if (!workerUrl) workerUrl = URL.createObjectURL(new Blob([WORKER_SRC], { type: 'application/javascript' }));
         worker = new Worker(workerUrl);
       } catch (e) {
-        resolve({ stdout: '', stderr: 'Could not start the JavaScript sandbox in this browser (' + e.message + '). Start CodeMentor with the launcher (Start CodeMentor.bat) to enable it.', exitCode: 1, durationMs: 0, lines: [] });
+        resolve({ stdout: '', stderr: 'Could not start the JavaScript sandbox in this browser (' + e.message + '). Start CLIP with the launcher (Start CLIP.bat) to enable it.', exitCode: 1, durationMs: 0, lines: [] });
         return;
       }
       let finished = false, failed = false;
@@ -115,7 +115,7 @@
   R.runServer = async function (lang, code, stdin) {
     const res = await fetch('api/run', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-CodeMentor': '1' },
+      headers: { 'Content-Type': 'application/json', 'X-CLIP': '1' },
       body: JSON.stringify({ lang, code, stdin: stdin || '' })
     });
     const j = await res.json().catch(() => ({ error: 'Invalid response from the local runner' }));
@@ -131,7 +131,7 @@
     }
     if (!SERVER_LANGS[lang]) throw new Error('Running ' + U.langName(lang) + ' code is not supported. You can still analyze it.');
     await R.detect();
-    if (!R.server) throw new Error('To run ' + U.langName(lang) + ' code, start CodeMentor with "Start CodeMentor.bat" (it uses the compilers installed on your PC). JavaScript runs anywhere.');
+    if (!R.server) throw new Error('To run ' + U.langName(lang) + ' code, start CLIP with "Start CLIP.bat" (it uses the compilers installed on your PC). JavaScript runs anywhere.');
     const info = R.server.runners[SERVER_LANGS[lang]];
     if (!info || !info.available) throw new Error(U.langName(lang) + ' is not installed on this computer (' + (info && info.hint ? info.hint : 'install it and restart the launcher') + ').');
     const r = await R.runServer(lang, code, stdin);

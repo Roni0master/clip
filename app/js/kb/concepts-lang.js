@@ -1,4 +1,4 @@
-/* CodeMentor KB — language-specific concepts, tools & web */
+/* CLIP KB — language-specific concepts, tools & web */
 (function () {
   'use strict';
   window.CM.kb.add('concepts', [

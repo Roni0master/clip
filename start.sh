@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
-# CodeMentor launcher for macOS / Linux
+# CLIP launcher for macOS / Linux
 cd "$(dirname "$0")" || exit 1
 if ! command -v node >/dev/null 2>&1; then
   echo "Node.js was not found. Install it from https://nodejs.org (LTS) and run this again."

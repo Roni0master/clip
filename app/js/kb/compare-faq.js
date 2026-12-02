@@ -1,4 +1,4 @@
-/* CodeMentor KB — comparisons ("difference between X and Y") and general FAQs */
+/* CLIP KB — comparisons ("difference between X and Y") and general FAQs */
 (function () {
   'use strict';
   const KB = window.CM.kb;
@@ -469,7 +469,7 @@ Ask me about any topic, for example ${KB.ask('Two pointers', 'explain two pointe
     },
     {
       id: 'faq-ask-good', title: 'How do I ask a good coding question?',
-      q: [/how (do i|to|can i|should i) ask (a )?(good )?(coding |programming )?question/i, /how to use (this|codementor|you)/i, /what can you do/i, /how does this (app|work)/i, /\bhelp\b$/i, /^what (all )?can you (help|do)/i],
+      q: [/how (do i|to|can i|should i) ask (a )?(good )?(coding |programming )?question/i, /how to use (this|clip|codementor|you)/i, /what can you do/i, /how does this (app|work)/i, /\bhelp\b$/i, /^what (all )?can you (help|do)/i],
       answer: `I work best when you give me:
 
 1. **The exact error message**: copy the *whole* thing, especially the last lines.
@@ -535,7 +535,7 @@ java Main.java            # Java 11+: compile + run in one step
 ~~~
 
 > [!TIP]
-> In CodeMentor's **Playground**, code runs on your machine using whichever of these compilers you have installed.`,
+> In CLIP's **Playground**, code runs on your machine using whichever of these compilers you have installed.`,
       related: ['compilation']
     },
     {
@@ -564,15 +564,15 @@ java Main.java            # Java 11+: compile + run in one step
 | **PyCharm Community** | Python |
 | **IntelliJ IDEA Community** | Java, Kotlin |
 | **Code::Blocks / CLion** | C/C++ |
-| **CodeMentor Playground** | quick experiments, offline |
+| **CLIP Playground** | quick experiments, offline |
 
 Start with **VS Code** plus the extension for your language, and learn three shortcuts: run, format document and go to definition.`,
       related: ['debugging']
     },
     {
-      id: 'faq-offline', title: 'Does CodeMentor work offline? Where is my data?',
-      q: [/(does|do) (this|codementor|it|you) work offline/i, /where is my data/i, /is my data (safe|private|stored)/i, /are you (online|connected)/i, /privacy/i],
-      answer: `Yes. CodeMentor is **100% offline**:
+      id: 'faq-offline', title: 'Does CLIP work offline? Where is my data?',
+      q: [/(does|do) (this|clip|codementor|it|you) work offline/i, /where is my data/i, /is my data (safe|private|stored)/i, /are you (online|connected)/i, /privacy/i],
+      answer: `Yes. CLIP is **100% offline**:
 - 🧠 Answers come from a built-in knowledge engine (concepts, 70+ error patterns, recipes, a code analyzer) that runs inside your browser.
 - 💾 Your account, profile, chats and snippets are stored **only on this device** (IndexedDB), and your password is hashed with PBKDF2.
 - 🔐 Sessions are bound to this device's fingerprint, and you can review trusted devices under **Profile → Security**.
@@ -601,8 +601,8 @@ You can export or delete all your data from **Settings → Data**.`,
       related: []
     },
     {
-      id: 'faq-greet', title: 'Hello', q: [/^(hi+|hello+|hey+|yo|hola|namaste|good (morning|afternoon|evening)|sup|hii+)[\s!.,]*(there|codementor|mentor)?[\s!.]*$/i],
-      answer: `Hey there! 👋 I'm **CodeMentor**, your offline coding mentor.
+      id: 'faq-greet', title: 'Hello', q: [/^(hi+|hello+|hey+|yo|hola|namaste|good (morning|afternoon|evening)|sup|hii+)[\s!.,]*(there|clip|codementor|mentor)?[\s!.]*$/i],
+      answer: `Hey there! 👋 I'm **CLIP**, your offline coding mentor.
 
 I can:
 - 🐞 **Decode errors**: paste the error message and your code
@@ -614,8 +614,8 @@ What are you working on?`,
       related: []
     },
     {
-      id: 'faq-who', title: 'Who are you?', q: [/^(who|what) are you\??$/i, /are you (an? )?(ai|bot|chatgpt|human|robot)/i, /what is codementor/i],
-      answer: `I'm **CodeMentor**, a coding mentor that runs entirely on your device. I don't use the internet. I answer from a built-in knowledge engine designed for students: error decoding, concept explanations, code reviews and code recipes.
+      id: 'faq-who', title: 'Who are you?', q: [/^(who|what) are you\??$/i, /are you (an? )?(ai|bot|chatgpt|human|robot)/i, /what is (clip|codementor)/i],
+      answer: `I'm **CLIP**, a coding mentor that runs entirely on your device. I don't use the internet. I answer from a built-in knowledge engine designed for students: error decoding, concept explanations, code reviews and code recipes.
 
 For open-ended questions beyond my knowledge base, you can connect a local AI model (Ollama or LM Studio) in **Settings → AI Engine**, and everything still stays offline.`,
       related: []

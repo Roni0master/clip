@@ -1,4 +1,4 @@
-/* CodeMentor KB — Python errors.
+/* CLIP KB — Python errors.
    Fields: re = patterns ($1.. captures are substituted into text), what, causes, fix (markdown), concept, tips, related. */
 (function () {
   'use strict';

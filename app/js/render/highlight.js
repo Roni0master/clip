@@ -1,4 +1,4 @@
-/* CodeMentor — lightweight, dependency-free syntax highlighter */
+/* CLIP — lightweight, dependency-free syntax highlighter */
 (function () {
   'use strict';
   const CM = window.CM;

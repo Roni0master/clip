@@ -1,4 +1,4 @@
-/* CodeMentor KB — programming fundamentals */
+/* CLIP KB — programming fundamentals */
 (function () {
   'use strict';
   window.CM.kb.add('concepts', [

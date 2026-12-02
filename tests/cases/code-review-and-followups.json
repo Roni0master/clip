@@ -134,7 +134,7 @@
   },
   {
     "q": "who are you",
-    "expect": "CodeMentor"
+    "expect": "CLIP"
   },
   {
     "q": "explain hoisting",

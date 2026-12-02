@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * CodeMentor launcher: a tiny, dependency-free local server.
+ * CLIP launcher: a tiny, dependency-free local server.
  *  - Serves the app from ./app at http://localhost:4317 (always the same address, so your data stays put)
  *  - Optional local code runner (/api/run) for Python, Java, C and C++ using compilers installed on THIS computer
  * Listens on 127.0.0.1 only. API calls are restricted to same-origin requests from this app.
@@ -12,7 +12,7 @@ const path = require('path');
 const os = require('os');
 const { spawn, spawnSync } = require('child_process');
 
-const PORT = Number(process.env.CODEMENTOR_PORT || 4317);
+const PORT = Number(process.env.CLIP_PORT || process.env.CODEMENTOR_PORT || 4317);
 const ROOT = path.join(__dirname, 'app');
 const NO_OPEN = process.argv.includes('--no-open');
 const URL_BASE = 'http://localhost:' + PORT + '/';
@@ -99,7 +99,7 @@ function exec(cmd, args, opts) {
     child.stderr.on('data', (d) => { stderr = cap(stderr, d); });
     child.stdin.on('error', () => { /* program exited before reading input */ });
     const timer = setTimeout(() => { timedOut = true; killTree(child); }, opts.timeout);
-    // strip ANSI escapes and hide the temporary folder path (show "main.py", not C:\...\Temp\codementor-x\main.py)
+    // strip ANSI escapes and hide the temporary folder path (show "main.py", not C:\...\Temp\clip-x\main.py)
     const clean = (s) => {
       s = s.replace(/\u001b\[[0-9;?]*[ -/]*[@-~]/g, '');
       if (opts.cwd) s = s.split(opts.cwd + path.sep).join('').split(opts.cwd.replace(/\\/g, '/') + '/').join('');
@@ -127,7 +127,7 @@ let busy = false;
 async function runCode(lang, code, stdin) {
   const r = runners[lang];
   if (!r || !r.available) return { status: 400, body: { error: lang + ' is not installed (' + HINTS[lang] + ')' } };
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'codementor-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'clip-'));
   try {
     if (lang === 'python') {
       fs.writeFileSync(path.join(dir, 'main.py'), code, 'utf8');
@@ -195,10 +195,10 @@ async function handleApi(req, res, pathname) {
   if (pathname === '/api/health' && req.method === 'GET') {
     const pub = {};
     for (const k of Object.keys(runners)) pub[k] = { available: runners[k].available, version: runners[k].version, hint: runners[k].available ? undefined : runners[k].hint };
-    return send(res, 200, { app: 'codementor', version: VERSION, runners: pub, platform: process.platform });
+    return send(res, 200, { app: 'clip', version: VERSION, runners: pub, platform: process.platform });
   }
   // state-changing endpoints require a custom header (forces a CORS preflight for any cross-site caller)
-  if (req.method !== 'POST' || req.headers['x-codementor'] !== '1') return send(res, 403, { error: 'Forbidden' });
+  if (req.method !== 'POST' || req.headers['x-clip'] !== '1') return send(res, 403, { error: 'Forbidden' });
   if (pathname === '/api/rescan') { detectRunners(); return send(res, 200, { ok: true }); }
   if (pathname === '/api/run') {
     if (!/application\/json/.test(req.headers['content-type'] || '')) return send(res, 415, { error: 'Expected JSON' });
@@ -253,7 +253,7 @@ function openBrowser(url) {
 function banner() {
   const line = '─'.repeat(58);
   console.log('\n  ' + line);
-  console.log('   CodeMentor is running (offline)');
+  console.log('   CLIP is running (offline)');
   console.log('   Open:  ' + URL_BASE);
   console.log('  ' + line);
   const names = { python: 'Python', java: 'Java', c: 'C', cpp: 'C++' };
@@ -261,7 +261,7 @@ function banner() {
   console.log('     JavaScript  ✔ built-in sandbox');
   for (const k of Object.keys(names)) console.log('     ' + names[k].padEnd(11) + (runners[k].available ? ' ✔ ' + runners[k].version : ' ✘ not found (' + HINTS[k] + ')'));
   console.log('  ' + line);
-  console.log('   Keep this window open while you use CodeMentor.');
+  console.log('   Keep this window open while you use CLIP.');
   console.log('   Tip: in Chrome/Edge, use "Install app" in the address bar for a desktop app window.');
   console.log('   Press Ctrl+C to stop.\n');
 }
@@ -270,10 +270,10 @@ server.on('error', (err) => {
   if (err.code === 'EADDRINUSE') {
     http.get({ host: '127.0.0.1', port: PORT, path: '/api/health', headers: { host: 'localhost:' + PORT } }, (r) => {
       let d = ''; r.on('data', (c) => (d += c)); r.on('end', () => {
-        if (/"app":"codementor"/.test(d)) { console.log('\n  CodeMentor is already running at ' + URL_BASE + ', so I\'m opening it.\n'); openBrowser(URL_BASE); setTimeout(() => process.exit(0), 500); }
-        else { console.error('\n  Port ' + PORT + ' is used by another program. Close it, or set CODEMENTOR_PORT to another port.\n  (Note: your data is tied to the address, so keep using the same port.)\n'); process.exit(1); }
+        if (/"app":"(clip|codementor)"/.test(d)) { console.log('\n  CLIP is already running at ' + URL_BASE + ', so I\'m opening it.\n'); openBrowser(URL_BASE); setTimeout(() => process.exit(0), 500); }
+        else { console.error('\n  Port ' + PORT + ' is used by another program. Close it, or set CLIP_PORT to another port.\n  (Note: your data is tied to the address, so keep using the same port.)\n'); process.exit(1); }
       });
-    }).on('error', () => { console.error('\n  Port ' + PORT + ' is busy. Close the other program or set CODEMENTOR_PORT.\n'); process.exit(1); });
+    }).on('error', () => { console.error('\n  Port ' + PORT + ' is busy. Close the other program or set CLIP_PORT.\n'); process.exit(1); });
     return;
   }
   console.error(err); process.exit(1);
@@ -281,4 +281,4 @@ server.on('error', (err) => {
 
 detectRunners();
 server.listen(PORT, '127.0.0.1', () => { banner(); openBrowser(URL_BASE); });
-process.on('SIGINT', () => { console.log('\n  CodeMentor stopped. Bye! 👋\n'); process.exit(0); });
+process.on('SIGINT', () => { console.log('\n  CLIP stopped. Bye! 👋\n'); process.exit(0); });

@@ -1,10 +1,10 @@
-# CodeMentor
+# CLIP
 
-**An offline coding mentor for students.** Paste an error or your code, and CodeMentor explains what went wrong, shows the fix, and teaches the concept behind it, all without an internet connection.
+**An offline coding mentor for students.** Paste an error or your code, and CLIP explains what went wrong, shows the fix, and teaches the concept behind it, all without an internet connection.
 
 [![tests](https://github.com/Roni0master/codementor/actions/workflows/test.yml/badge.svg)](https://github.com/Roni0master/codementor/actions/workflows/test.yml) ![license: MIT](https://img.shields.io/badge/license-MIT-blue) ![dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen) ![works offline](https://img.shields.io/badge/works-offline-8b7bff)
 
-<img src="app/icons/icon-192.png" width="72" alt="CodeMentor logo">
+<img src="app/icons/icon-192.png" width="72" alt="CLIP logo">
 
 - 🐞 **Error decoder:** 80+ error types across Python, JavaScript/Node/React, Java, C/C++, SQL, Git and terminal problems
 - 🔍 **Code analyzer:** finds bugs with line numbers (missing colons and semicolons, `scanf` format mistakes, off-by-one loops, typos, infinite loops…) and auto-fixes the safe ones
@@ -24,7 +24,7 @@ No build step and no dependencies: plain HTML, CSS and JavaScript, plus a ~300-l
 
 ## Quick start
 
-**Windows:** install [Node.js](https://nodejs.org) (LTS), then double-click **`Start CodeMentor.bat`**.
+**Windows:** install [Node.js](https://nodejs.org) (LTS), then double-click **`Start CLIP.bat`**.
 
 **macOS / Linux:**
 ```sh
@@ -46,7 +46,7 @@ No Node.js? Open `app/index.html` directly in a browser. The mentor, library and
 | **Accounts** | PBKDF2-SHA256 password hashing, lockout after repeated failures, sessions bound to a device fingerprint, trusted-device list, security activity log |
 | **Profile** | Details, stats, streaks, activity heatmap, achievements |
 | **History & saved** | Searchable chat history, pin/rename/export, saved snippets, JSON backup and restore |
-| **Optional local AI** | Connect Ollama or LM Studio (still offline). The model receives CodeMentor's verified analysis as context, and the built-in engine is the fallback |
+| **Optional local AI** | Connect Ollama or LM Studio (still offline). The model receives CLIP's verified analysis as context, and the built-in engine is the fallback |
 
 ## Privacy
 
@@ -65,7 +65,7 @@ Everything stays on the user's computer:
 
 ```
 codementor/
-├─ Start CodeMentor.bat / start.sh   launchers
+├─ Start CLIP.bat / start.sh         launchers
 ├─ server.js                         static server + local code runner (no dependencies)
 ├─ tests/                            engine tests (npm test)
 └─ app/

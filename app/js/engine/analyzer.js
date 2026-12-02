@@ -1,4 +1,4 @@
-/* CodeMentor — offline static code analyzer.
+/* CLIP — offline static code analyzer.
    Detects language, finds common bugs with line numbers, proposes safe auto-fixes,
    estimates complexity and explains code line by line. Heuristic, never executes code. */
 (function () {

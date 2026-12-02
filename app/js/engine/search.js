@@ -1,4 +1,4 @@
-/* CodeMentor — offline retrieval: BM25 ranking + alias phrase matching over the knowledge base */
+/* CLIP — offline retrieval: BM25 ranking + alias phrase matching over the knowledge base */
 (function () {
   'use strict';
   const CM = window.CM;

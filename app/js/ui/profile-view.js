@@ -1,4 +1,4 @@
-/* CodeMentor — profile: overview & stats, edit details, security & trusted devices */
+/* CLIP — profile: overview & stats, edit details, security & trusted devices */
 (function () {
   'use strict';
   const CM = window.CM, U = CM.util, A = CM.auth, SEC = CM.security;

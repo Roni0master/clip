@@ -1,4 +1,4 @@
-/* CodeMentor KB — JavaScript / TypeScript / Node / React errors */
+/* CLIP KB — JavaScript / TypeScript / Node / React errors */
 (function () {
   'use strict';
   window.CM.kb.add('errors', [

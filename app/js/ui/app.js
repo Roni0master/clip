@@ -1,4 +1,4 @@
-/* CodeMentor — app shell, router, data layer, onboarding and boot */
+/* CLIP — app shell, router, data layer, onboarding and boot */
 (function () {
   'use strict';
   const CM = window.CM, U = CM.util, A = CM.auth, db = CM.db;
@@ -21,8 +21,8 @@
     putSnippet: (s) => db.put('snippets', s),
     deleteSnippet: (id) => db.del('snippets', id),
     exportConv(conv, msgs) {
-      const lines = ['# ' + conv.title, '', '_Exported from CodeMentor · ' + U.fmtDateTime(Date.now()) + '_', ''];
-      msgs.forEach((m) => { lines.push('---', '', '**' + (m.role === 'user' ? 'You' : 'CodeMentor') + '** · ' + U.fmtDateTime(m.createdAt), '', m.content, ''); });
+      const lines = ['# ' + conv.title, '', '_Exported from CLIP · ' + U.fmtDateTime(Date.now()) + '_', ''];
+      msgs.forEach((m) => { lines.push('---', '', '**' + (m.role === 'user' ? 'You' : 'CLIP') + '** · ' + U.fmtDateTime(m.createdAt), '', m.content, ''); });
       U.download((conv.title.replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-').slice(0, 50) || 'chat') + '.md', lines.join('\n'), 'text/markdown');
       U.toast('Chat exported as Markdown', 'success');
     },
@@ -89,7 +89,7 @@
     current = { name, view };
     highlightNav(hash);
     U.$('.shell').classList.remove('mobile-open');
-    if (name !== 'chat') document.title = U.cap(name) + ' · CodeMentor';
+    if (name !== 'chat') document.title = U.cap(name) + ' · CLIP';
     try { await view.render(host, params); }
     catch (e) { console.error(e); host.innerHTML = '<div class="empty"><div class="empty-ic">' + CM.icon('alert', 26) + '</div><h3>Something went wrong</h3><p>' + esc(e.message) + '</p></div>'; }
   }
@@ -107,7 +107,7 @@
 <div class="shell${U.store.get('cm.sidebarCollapsed', false) ? ' collapsed' : ''}">
   <aside class="sidebar" aria-label="Main navigation">
     <div class="sb-top">
-      <a class="brand" href="#/chat" aria-label="CodeMentor home">${CM.logo(30)}<span class="hide-collapsed">CodeMentor</span></a>
+      <a class="brand" href="#/chat" aria-label="CLIP home">${CM.logo(30)}<span class="hide-collapsed">CLIP</span></a>
       <button class="btn-icon sb-collapse" aria-label="Toggle sidebar" data-tip="Toggle sidebar (Ctrl+B)" data-tip-pos="bottom">${CM.icon('sidebar', 18)}</button>
     </div>
     <a class="btn btn-grad sb-new" href="#/chat" data-new>${CM.icon('plus', 18)}<span class="hide-collapsed">New chat</span><kbd class="hide-collapsed">Alt N</kbd></a>
@@ -124,7 +124,7 @@
   <main class="main">
     <div class="mobile-bar">
       <button class="btn-icon" data-act="menu" aria-label="Open menu">${CM.icon('menu', 20)}</button>
-      <a class="brand" href="#/chat">${CM.logo(26)}<span>CodeMentor</span></a>
+      <a class="brand" href="#/chat">${CM.logo(26)}<span>CLIP</span></a>
       <div class="grow"></div>
       <button class="btn-icon" data-act="search" aria-label="Search">${CM.icon('search', 19)}</button>
       <a class="btn-icon" href="#/chat" data-new aria-label="New chat">${CM.icon('plus', 20)}</a>
@@ -215,7 +215,7 @@
     if (current && current.view && current.view.destroy) current.view.destroy();
     current = null;
     history.replaceState(null, '', location.pathname + location.search);
-    document.title = 'CodeMentor · Sign in';
+    document.title = 'CLIP · Sign in';
     // these keys are stored as plain strings (not JSON), so read them directly
     const saved = (k, d) => { try { return localStorage.getItem(k) || d; } catch (e) { return d; } };
     A.applySettings({ theme: saved('cm.theme', 'dark'), accent: saved('cm.accent', 'arctic'), font: saved('cm.font', 'md') });
@@ -256,7 +256,7 @@
     const LG = [['python', '🐍'], ['javascript', '🟨'], ['java', '☕'], ['cpp', '⚙️'], ['c', '🔧'], ['typescript', '🔷'], ['sql', '🗃️'], ['html', '🌐']];
     const GL = [['Fix my errors', '🐞'], ['Placements / interviews', '💼'], ['DSA', '🧩'], ['Web development', '🌐'], ['AI / ML', '🤖'], ['College exams', '📝'], ['Competitive programming', '🏁'], ['Build projects', '🛠️']];
     const m = U.modal({
-      title: 'Welcome to CodeMentor, ' + (p.fullName || u.displayName).split(' ')[0] + '! 👋', icon: 'sparkles', size: 'md', body, dismissable: false,
+      title: 'Welcome to CLIP, ' + (p.fullName || u.displayName).split(' ')[0] + '! 👋', icon: 'sparkles', size: 'md', body, dismissable: false,
       actions: [
         { label: 'Skip', onClick: async () => { u.onboarded = true; await A.save(); } },
         { label: 'Continue', kind: 'primary', icon: 'arrow-right', onClick: async ({ el }) => {
@@ -313,7 +313,7 @@
     } catch (e) {
       console.error(e);
       hideBoot();
-      U.$('#root').innerHTML = '<div class="empty" style="height:100vh"><div class="empty-ic">' + CM.icon('alert', 28) + '</div><h3>CodeMentor could not start</h3><p>' + esc(e.message || String(e)) + '</p><p class="faint">Private/incognito windows may block local storage. Try a normal window, or start the app with “Start CodeMentor.bat”.</p></div>';
+      U.$('#root').innerHTML = '<div class="empty" style="height:100vh"><div class="empty-ic">' + CM.icon('alert', 28) + '</div><h3>CLIP could not start</h3><p>' + esc(e.message || String(e)) + '</p><p class="faint">Private/incognito windows may block local storage. Try a normal window, or start the app with “Start CLIP.bat”.</p></div>';
     }
     CM.runner.detect();
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {

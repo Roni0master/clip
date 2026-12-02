@@ -1,4 +1,4 @@
-/* CodeMentor — inline SVG icon set (stroke icons, 24x24 grid) */
+/* CLIP — inline SVG icon set (stroke icons, 24x24 grid) */
 (function () {
   'use strict';
   const CM = (window.CM = window.CM || {});

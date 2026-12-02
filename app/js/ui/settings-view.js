@@ -1,4 +1,4 @@
-/* CodeMentor — settings */
+/* CLIP — settings */
 (function () {
   'use strict';
   const CM = window.CM, U = CM.util, A = CM.auth;
@@ -13,7 +13,7 @@
       container.innerHTML = '';
       const el = U.html(`
 <div class="page"><div class="page-inner">
-  <div class="page-head"><div><h1>Settings</h1><p>Make CodeMentor work the way you like. Settings are saved to your profile on this device.</p></div></div>
+  <div class="page-head"><div><h1>Settings</h1><p>Make CLIP work the way you like. Settings are saved to your profile on this device.</p></div></div>
   <div class="settings">
     <nav class="set-nav">
       <a href="#set-appearance" class="on">${CM.icon('sun', 17)}Appearance</a>
@@ -57,13 +57,13 @@
           <div class="set-row"><div class="grow"><b>Model</b><span class="model-hint">Click “Test connection” to load the models you have installed.</span></div>
             <div class="row"><select class="select" data-llm="model" style="min-width:200px"></select><button class="btn btn-sm" data-act="test">${CM.icon('refresh', 15)}<span>Test connection</span></button></div></div>
           <div class="set-row"><div class="grow"><b>Creativity (temperature)</b><span>Lower is more precise and better for code.</span></div><div class="row"><input type="range" min="0" max="1" step="0.1" data-llm="temperature" style="accent-color:var(--accent)"><span class="temp-val mono faint"></span></div></div>
-          <div class="notice notice-info" style="margin-top:8px">${CM.icon('info', 18)}<div><b>Setup tip:</b> install Ollama, run <code class="mono">ollama pull qwen2.5-coder:7b</code> (or another model) once while online, and it works offline from then on. CodeMentor feeds the model its own verified analysis and knowledge-base facts, then falls back to the built-in engine if the model is unavailable.</div></div>
+          <div class="notice notice-info" style="margin-top:8px">${CM.icon('info', 18)}<div><b>Setup tip:</b> install Ollama, run <code class="mono">ollama pull qwen2.5-coder:7b</code> (or another model) once while online, and it works offline from then on. CLIP feeds the model its own verified analysis and knowledge-base facts, then falls back to the built-in engine if the model is unavailable.</div></div>
         </div>
       </section>
 
       <section class="card card-pad set-section" id="set-runner">
         <div class="card-head"><h3>${CM.icon('terminal', 18)}Code runner</h3><button class="btn btn-sm" data-act="rescan">${CM.icon('refresh', 15)}<span>Re-check</span></button></div>
-        <p class="muted" style="font-size:13.5px;margin-bottom:12px">JavaScript runs in a built-in sandbox. Python, Java, C and C++ run through the CodeMentor launcher using the compilers installed on your computer, with no internet needed.</p>
+        <p class="muted" style="font-size:13.5px;margin-bottom:12px">JavaScript runs in a built-in sandbox. Python, Java, C and C++ run through the CLIP launcher using the compilers installed on your computer, with no internet needed.</p>
         <div class="runner-list"></div>
       </section>
 
@@ -71,7 +71,7 @@
         <div class="card-head"><h3>${CM.icon('database', 18)}Data & privacy</h3></div>
         <div class="set-row"><div class="grow"><b>Storage used</b><span class="storage-info">Calculating…</span></div></div>
         <div class="set-row"><div class="grow"><b>Export everything</b><span>Download your profile, chats and snippets as a JSON backup.</span></div><button class="btn btn-sm" data-act="export">${CM.icon('download', 15)}<span>Export</span></button></div>
-        <div class="set-row"><div class="grow"><b>Import backup</b><span>Restore chats and snippets from a CodeMentor export.</span></div><button class="btn btn-sm" data-act="import">${CM.icon('upload', 15)}<span>Import</span></button></div>
+        <div class="set-row"><div class="grow"><b>Import backup</b><span>Restore chats and snippets from a CLIP export.</span></div><button class="btn btn-sm" data-act="import">${CM.icon('upload', 15)}<span>Import</span></button></div>
         <div class="set-row"><div class="grow"><b>Reset learning stats</b><span>Clear streaks, counters and quiz scores (chats are kept).</span></div><button class="btn btn-sm btn-danger" data-act="reset-stats">${CM.icon('refresh', 15)}<span>Reset</span></button></div>
       </section>
 
@@ -89,8 +89,8 @@
       </section>
 
       <section class="card card-pad set-section" id="set-about">
-        <div class="card-head"><h3>${CM.icon('info', 18)}About CodeMentor</h3></div>
-        <div class="row" style="gap:14px;align-items:flex-start">${CM.logo(48)}<div><b>CodeMentor 1.0</b><p class="muted" style="font-size:13.5px;margin-top:4px">An offline coding mentor for students. Knowledge base: <b>${CM.kb.concepts.length}</b> concepts, <b>${CM.kb.errors.length}</b> error types, <b>${CM.kb.recipes.length}</b> code recipes and <b>${CM.kb.compares.length}</b> comparisons, plus a static analyzer for Python, JavaScript, Java, C and C++.</p>
+        <div class="card-head"><h3>${CM.icon('info', 18)}About CLIP</h3></div>
+        <div class="row" style="gap:14px;align-items:flex-start">${CM.logo(48)}<div><b>CLIP 1.0</b><p class="muted" style="font-size:13.5px;margin-top:4px">An offline coding mentor for students. Knowledge base: <b>${CM.kb.concepts.length}</b> concepts, <b>${CM.kb.errors.length}</b> error types, <b>${CM.kb.recipes.length}</b> code recipes and <b>${CM.kb.compares.length}</b> comparisons, plus a static analyzer for Python, JavaScript, Java, C and C++.</p>
         <p class="muted" style="font-size:13px;margin-top:8px">Built-in answers come from a curated knowledge base and heuristics. Always test the code it suggests, and use it to learn the <i>why</i>.</p></div></div>
       </section>
     </div>
@@ -172,12 +172,12 @@
         const list = el.querySelector('.runner-list');
         const st = CM.runner.status();
         const via = !!CM.runner.server;
-        list.innerHTML = (via ? '' : '<div class="notice" style="margin-bottom:12px">' + CM.icon('info', 18) + '<div>The CodeMentor launcher is not running, so only JavaScript can run right now. Start the app with <b>Start CodeMentor.bat</b> to run Python, Java, C and C++.</div></div>') +
+        list.innerHTML = (via ? '' : '<div class="notice" style="margin-bottom:12px">' + CM.icon('info', 18) + '<div>The CLIP launcher is not running, so only JavaScript can run right now. Start the app with <b>Start CLIP.bat</b> to run Python, Java, C and C++.</div></div>') +
           st.map((r) => '<div class="set-row"><div class="grow"><b>' + esc(r.name) + '</b><span>' + (r.ok ? esc(r.note || 'available') : 'Not available' + (r.lang !== 'javascript' && via ? ': install it and click Re-check' : '')) + '</span></div><span class="badge ' + (r.ok ? 'badge-ok' : '') + '">' + (r.ok ? CM.icon('check', 12) + ' Ready' : 'Off') + '</span></div>').join('');
       };
       drawRunners();
       el.querySelector('[data-act=rescan]').onclick = async () => {
-        if (CM.runner.server) { try { await fetch('api/rescan', { method: 'POST', headers: { 'X-CodeMentor': '1' } }); } catch (e) { /* ignore */ } }
+        if (CM.runner.server) { try { await fetch('api/rescan', { method: 'POST', headers: { 'X-CLIP': '1' } }); } catch (e) { /* ignore */ } }
         await CM.runner.detect(true); drawRunners(); U.toast('Runner status refreshed', 'success', 1500);
       };
 
@@ -193,15 +193,15 @@
       })();
       el.querySelector('[data-act=export]').onclick = async () => {
         const u = Object.assign({}, A.user); delete u.pass;
-        const data = { app: 'codementor', kind: 'full', version: 1, exportedAt: new Date().toISOString(), user: u, conversations: await CM.data.convs(A.user.id), messages: await CM.data.allMessages(A.user.id), snippets: await CM.data.snippets(A.user.id) };
-        U.download('codementor-backup-' + U.dayKey() + '.json', JSON.stringify(data, null, 2), 'application/json');
+        const data = { app: 'clip', kind: 'full', version: 1, exportedAt: new Date().toISOString(), user: u, conversations: await CM.data.convs(A.user.id), messages: await CM.data.allMessages(A.user.id), snippets: await CM.data.snippets(A.user.id) };
+        U.download('clip-backup-' + U.dayKey() + '.json', JSON.stringify(data, null, 2), 'application/json');
         U.toast('Backup downloaded', 'success');
       };
       el.querySelector('[data-act=import]').onclick = async () => {
         const f = await U.pickFile('.json,application/json'); if (!f) return;
         try {
           const data = JSON.parse(await U.readFile(f));
-          if (data.app !== 'codementor') throw new Error('Not a CodeMentor backup');
+          if (!['clip', 'codementor'].includes(data.app)) throw new Error('Not a CLIP backup');
           const n = await CM.data.importHistory(data);
           let k = 0;
           for (const sn of data.snippets || []) { await CM.data.saveSnippet(Object.assign({}, sn, { id: undefined })); k++; }

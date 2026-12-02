@@ -1,4 +1,4 @@
-/* CodeMentor KB — tooling, terminal, Git and SQL errors */
+/* CLIP KB — tooling, terminal, Git and SQL errors */
 (function () {
   'use strict';
   window.CM.kb.add('errors', [

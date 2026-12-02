@@ -1,4 +1,4 @@
-/* CodeMentor — sign in / create account screen */
+/* CLIP — sign in / create account screen */
 (function () {
   'use strict';
   const CM = window.CM, U = CM.util, A = CM.auth, S = CM.security;
@@ -17,10 +17,10 @@
       const el = U.html(`
 <div class="auth">
   <section class="auth-hero">
-    <div class="brand">${CM.logo(36)}<div>CodeMentor<small>Offline coding mentor</small></div></div>
+    <div class="brand">${CM.logo(36)}<div>CLIP<small>Offline coding mentor</small></div></div>
     <div class="hero-copy">
       <h1>Stuck on a bug?<br><span class="grad-text">Understand it.</span> Then fix it.</h1>
-      <p>Paste an error or your code. CodeMentor explains what went wrong, shows the fix, and teaches the concept behind it, all without an internet connection.</p>
+      <p>Paste an error or your code. CLIP explains what went wrong, shows the fix, and teaches the concept behind it, all without an internet connection.</p>
       <div class="hero-feats">
         <div class="hero-feat">${CM.icon('bug', 18)}<div><b>Error decoder</b><span>Python, JS, Java, C/C++, SQL, Git</span></div></div>
         <div class="hero-feat">${CM.icon('lightbulb', 18)}<div><b>Concepts, simply</b><span>Analogies, examples, quizzes</span></div></div>

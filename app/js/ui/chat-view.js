@@ -1,4 +1,4 @@
-/* CodeMentor — chat view */
+/* CLIP — chat view */
 (function () {
   'use strict';
   const CM = window.CM, U = CM.util, A = CM.auth;
@@ -124,7 +124,7 @@
     S.el.querySelectorAll('[data-act=export],[data-act=delete],[data-act=pin]').forEach((b) => { b.style.display = S.conv ? '' : 'none'; });
     const pin = S.el.querySelector('[data-act=pin]');
     if (S.conv) { pin.classList.toggle('active', !!S.conv.pinned); pin.dataset.tip = S.conv.pinned ? 'Unpin chat' : 'Pin chat'; }
-    document.title = (S.conv ? S.conv.title + ' · ' : '') + 'CodeMentor';
+    document.title = (S.conv ? S.conv.title + ' · ' : '') + 'CLIP';
   }
 
   async function onHeadClick(e) {
@@ -256,7 +256,7 @@
 <div class="msg msg-assistant${isLast ? ' last' : ''}" data-id="${m.id}">
   <div class="msg-avatar">${CM.logo(32)}</div>
   <div class="msg-body">
-    <div class="msg-meta"><b>CodeMentor</b>${sourceBadge(m)}<span class="faint">${esc(U.fmtTime(m.createdAt))}</span></div>
+    <div class="msg-meta"><b>CLIP</b>${sourceBadge(m)}<span class="faint">${esc(U.fmtTime(m.createdAt))}</span></div>
     <div class="md"></div>
     <div class="followups"></div>
     <div class="msg-actions">

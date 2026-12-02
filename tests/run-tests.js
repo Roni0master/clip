@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * CodeMentor engine tests: no dependencies, no browser.
+ * CLIP engine tests: no dependencies, no browser.
  * Run with:  npm test   (or: node tests/run-tests.js)
  *
  * 1. Conversation cases (tests/cases/*.json): a question → the answer must match `expect` (regex)

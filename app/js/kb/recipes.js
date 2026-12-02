@@ -1,4 +1,4 @@
-/* CodeMentor KB — code recipes ("how do I…" / "write a program to…") in several languages */
+/* CLIP KB — code recipes ("how do I…" / "write a program to…") in several languages */
 (function () {
   'use strict';
   window.CM.kb.add('recipes', [
@@ -827,7 +827,7 @@ int main() {
     return 0;
 }`
       },
-      notes: ['In the CodeMentor Playground, type program input into the **Input (stdin)** box before running.'],
+      notes: ['In the CLIP Playground, type program input into the **Input (stdin)** box before running.'],
       related: ['type-conversion', 'strings']
     },
     {

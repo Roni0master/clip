@@ -1,4 +1,4 @@
-/* CodeMentor — command palette (Ctrl+K): jump anywhere, search chats & the library, ask directly */
+/* CLIP — command palette (Ctrl+K): jump anywhere, search chats & the library, ask directly */
 (function () {
   'use strict';
   const CM = window.CM, U = CM.util, A = CM.auth;
@@ -37,7 +37,7 @@
         q = q.trim();
         const ql = q.toLowerCase();
         const groups = [];
-        if (q) groups.push({ title: 'Ask CodeMentor', items: [{ icon: 'sparkles', label: 'Ask: “' + U.truncate(q, 60) + '”', run: () => { CM.app.navigate('#/chat'); setTimeout(() => CM.views.chat.ask(q), 80); } }] });
+        if (q) groups.push({ title: 'Ask CLIP', items: [{ icon: 'sparkles', label: 'Ask: “' + U.truncate(q, 60) + '”', run: () => { CM.app.navigate('#/chat'); setTimeout(() => CM.views.chat.ask(q), 80); } }] });
         const acts = ACTIONS.filter((a) => !q || a.label.toLowerCase().indexOf(ql) >= 0);
         if (acts.length) groups.push({ title: 'Go to', items: acts });
         const cs = convs.filter((c) => !q || c.title.toLowerCase().indexOf(ql) >= 0).slice(0, q ? 6 : 5).map((c) => ({ icon: 'message', label: c.title, hint: U.timeAgo(c.updatedAt), run: go('#/chat/' + c.id) }));

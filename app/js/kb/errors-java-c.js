@@ -1,4 +1,4 @@
-/* CodeMentor KB — Java, C and C++ errors */
+/* CLIP KB — Java, C and C++ errors */
 (function () {
   'use strict';
   window.CM.kb.add('errors', [

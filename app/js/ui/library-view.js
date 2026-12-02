@@ -1,4 +1,4 @@
-/* CodeMentor — Library: concepts, error encyclopedia, code recipes, comparisons, quizzes */
+/* CLIP — Library: concepts, error encyclopedia, code recipes, comparisons, quizzes */
 (function () {
   'use strict';
   const CM = window.CM, U = CM.util, A = CM.auth, KB = CM.kb;
@@ -33,7 +33,7 @@
     const pct = Math.round((done / total) * 100);
     const el = U.html(`
 <div class="page"><div class="page-inner">
-  <div class="page-head"><div><h1>Library</h1><p>Everything CodeMentor knows, organised for browsing. Works offline, always.</p></div></div>
+  <div class="page-head"><div><h1>Library</h1><p>Everything CLIP knows, organised for browsing. Works offline, always.</p></div></div>
   <div class="lib-hero">
     <div><h2>Your learning progress</h2><p>You have marked <b>${done}</b> of <b>${total}</b> concepts as learned. Open a concept, read it, take the quiz, and mark it learned.</p>
     <div class="progress" style="margin-top:12px;max-width:420px"><span style="width:${pct}%"></span></div></div>

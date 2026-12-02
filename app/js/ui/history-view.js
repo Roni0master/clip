@@ -1,4 +1,4 @@
-/* CodeMentor — chat history: search, filter, pin, rename, export, import */
+/* CLIP — chat history: search, filter, pin, rename, export, import */
 (function () {
   'use strict';
   const CM = window.CM, U = CM.util, A = CM.auth;
@@ -137,15 +137,15 @@
 
       el.querySelector('[data-act=export]').onclick = async () => {
         if (!convs.length) { U.toast('Nothing to export yet', 'info'); return; }
-        const data = { app: 'codementor', kind: 'history', version: 1, exportedAt: new Date().toISOString(), conversations: convs, messages: await CM.data.allMessages(A.user.id) };
-        U.download('codementor-history-' + U.dayKey() + '.json', JSON.stringify(data, null, 2), 'application/json');
+        const data = { app: 'clip', kind: 'history', version: 1, exportedAt: new Date().toISOString(), conversations: convs, messages: await CM.data.allMessages(A.user.id) };
+        U.download('clip-history-' + U.dayKey() + '.json', JSON.stringify(data, null, 2), 'application/json');
         U.toast('History exported', 'success');
       };
       el.querySelector('[data-act=import]').onclick = async () => {
         const f = await U.pickFile('.json,application/json'); if (!f) return;
         try {
           const data = JSON.parse(await U.readFile(f));
-          if (data.app !== 'codementor' || !Array.isArray(data.conversations)) throw new Error('Not a CodeMentor export file');
+          if (!['clip', 'codementor'].includes(data.app) || !Array.isArray(data.conversations)) throw new Error('Not a CLIP export file');
           const n = await CM.data.importHistory(data);
           convs = await CM.data.convs(A.user.id); msgs = await CM.data.allMessages(A.user.id);
           Object.keys(textByConv).forEach((k) => delete textByConv[k]);
